@@ -24,6 +24,30 @@
           "value": "在任意大的半径上迫使反向距离恰为半径的平方，说明在每个特征二除环上，即使只考虑有限群轨道，也不存在统一的仿射线性反向距离上界。这里要求从不变子空间到每个轨道成员的正向距离至多为轨道半径。"
         }
       },
+      "review": {
+        "boundary_cases": "At threshold zero the radius must be positive. Repeated group indices giving the same image subspace do not enter the distinct-pair distance requirement. The weak forward bound includes equality at the radius.",
+        "correspondence": {
+          "conclusion": "Every different ordered pair of orbit members has distance equal to the radius. An invariant subspace within the radius in the forward direction has reverse distance exactly the square of the radius from every member.",
+          "correspondence": "Group-indexed images in Lean enumerate the entire orbit. Distinctness is imposed on the image subspaces, and the two directed-distance expressions have the order and quantifier scope of the manuscript.",
+          "definitions": "The directed distance on page four is the dimension of the first subspace modulo the intersection. The frozen finite-dimensional Lean definition computes the corresponding difference of finranks.",
+          "hypotheses": "The target ranges over all characteristic-two division rings and all natural thresholds, with a finite linear group, a finite-dimensional space and a single nontrivial subspace orbit at the selected radius.",
+          "reviewer": "site-review-v3_-KtBS_tm8MZKXRrDGeSmqnnQI4Hvovl7LPejIqfg",
+          "scope": "The frozen question takes the exact witness pattern from Theorem Six point One at unbounded radii to address the named asymptotic open case. The selected radii may form a subsequence of the positive integers.",
+          "source_statement": "The first bullet of summary item three on page three of the fixed arXiv version explicitly leaves the characteristic-two case open beside the exact finite orbit obstruction of Theorem Six point One."
+        },
+        "dependencies": "The source comparison uses the paper’s quotient dimension definition and its exact orbit pattern in other characteristics. The frozen Lean target uses Mathlib. The later proof file cites the fixed Trureturing exact orbit declaration.",
+        "domains": "The scalar domain is an arbitrary division ring of characteristic two. The witnesses are finite-dimensional left modules, finite groups, linear equivalences and submodules. Radii and thresholds are natural numbers.",
+        "evidence": {
+          "audit_sha256": "ee30e984c9ac287dbea57fa55e75d5764d925d473ef6cd9c8a25cb92562fbcf7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c4d6dbe3ebf78876e6d71faa8f963a0adab0dde273a996b538d954f7341cd3a0"
+        },
+        "nonvacuity": "The orbit contains a distinct pair by hypothesis. The zero subspace is invariant and has forward distance zero to every member, so at least one invariant subspace satisfies the premise of the reverse condition.",
+        "preparer": "site-publication-f2f5a2f552c021a6c660bba36025fb88ac20aa24",
+        "reviewer": "site-review-v3_-KtBS_tm8MZKXRrDGeSmqnnQI4Hvovl7LPejIqfg",
+        "source_sha256": "591e101b558b68ee915821bd92f321613649bf6e5c7dd2b3b2eb3f6f876a8654",
+        "target_digest": "4f178c396469b7ce8494d2aa2ac7faa52339d395ed0c14e5b141da35bc0ec5f0"
+      },
       "source": {
         "authors": [
           "Alexander Polishchuk",
@@ -35,7 +59,7 @@
         "revision": "f2f5a2f552c021a6c660bba36025fb88ac20aa24",
         "sha256": "591e101b558b68ee915821bd92f321613649bf6e5c7dd2b3b2eb3f6f876a8654"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4f178c396469b7ce8494d2aa2ac7faa52339d395ed0c14e5b141da35bc0ec5f0"
     }
   }

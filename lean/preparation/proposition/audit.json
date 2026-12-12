@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If the first subspace is contained in the second, the intersection equals the first subspace and the distance is zero.",
+      "clause": "directed-distance",
+      "conclusion": "The natural number difference gives exactly the quotient dimension from section two point one of the paper.",
+      "definitions": "The intersection is the infimum of the two submodules. Its finrank is subtracted from the finrank of the first submodule, the dimension of the quotient by the intersection.",
+      "dependencies": "Finite-dimensional quotient additivity over the division ring justifies the dimension identity. The Lean definition uses Mathlib submodule infimum and finrank.",
+      "hypotheses": "The outer proposition assumes finite dimension over a division ring, so both finranks in each use are finite and the intersection rank is at most the first rank.",
+      "nonvacuity": "The definition applies to the zero subspace and to each distinct pair in the required orbit, so both comparisons have a concrete interpretation.",
+      "quantifiers": "The definition takes an ordered pair of subspaces of the same ambient vector space and applies to every distance in the target.",
+      "scope_and_credit": "Polishchuk and Ryan state the directed distance on pages one and four. The frozen formula uses its finite-dimensional subspace instance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two-element field is included, and the same quantifier covers noncommutative division rings of characteristic two.",
+      "clause": "characteristic-two",
+      "conclusion": "Each individual characteristic-two division ring has its own finite orbit witnesses at arbitrarily large radii.",
+      "definitions": "The DivisionRing and characteristic-two typeclasses express exactly the scalar structure in the English and Chinese statements.",
+      "dependencies": "The two scalar typeclasses supply the laws used for linear subspaces and the characteristic restriction highlighted in the paper.",
+      "hypotheses": "The characteristic is two and no commutativity hypothesis is imposed on multiplication in the scalar division ring.",
+      "nonvacuity": "The two-element field supplies a scalar domain for this universal restriction, and witnesses must exist for every allowed scalar domain.",
+      "quantifiers": "The universal choice of the scalar division ring precedes the universal threshold and all existential witnesses.",
+      "scope_and_credit": "Polishchuk and Ryan explicitly identify the characteristic-two case as open immediately after the exact orbit result in their page-three summary.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the threshold zero requires a positive radius. Equality with the threshold cannot witness the existential.",
+      "clause": "unbounded-radii",
+      "conclusion": "The set of radii admitting exact orbit witnesses is unbounded for every allowed scalar division ring.",
+      "definitions": "Arbitrarily large positive radii are represented by a strictly larger natural radius for each natural threshold.",
+      "dependencies": "This encodes the asymptotic reading of the summary. The separate orbit predicate contains the exact conditions required at each selected radius.",
+      "hypotheses": "The threshold is a nonnegative integer. The selected radius must strictly exceed it and must be the same radius used in both distance conditions.",
+      "nonvacuity": "Every natural threshold, including zero, demands a witness. The assertion cannot hold solely by declaring a set of allowed radii.",
+      "quantifiers": "For every natural threshold there exist a radius and an ambient space with the indicated properties. They may depend on the division ring and threshold.",
+      "scope_and_credit": "The opening on page three concerns asymptotic optimality. The frozen question specifies exact witnesses at unbounded radii using the pattern of Theorem Six point One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distinct group elements may map the starting subspace to the same member. The orbit is determined by the resulting subspaces.",
+      "clause": "finite-linear-orbit",
+      "conclusion": "There is a finite group acting linearly with one orbit of the specified subspace, whose images are the members used in every distance check.",
+      "definitions": "A group homomorphism to linear self-equivalences acts on subspaces by their linear images. The orbit enumerates the images of a single subspace.",
+      "dependencies": "The outer proposition supplies the additive group, scalar module and finite dimension. The orbit predicate uses linear equivalences and the image map on submodules.",
+      "hypotheses": "The group is finite by its Finite instance. The outer existential supplies a finite-dimensional module over the fixed division ring.",
+      "nonvacuity": "The image of the starting subspace under the identity is an orbit member, and the separate distinctness clause requires at least one further member.",
+      "quantifiers": "Once the ambient space and radius are selected, the orbit predicate existentially chooses a group, its action, and the starting subspace.",
+      "scope_and_credit": "The finite group and finite-dimensional orbit are the setting of Theorem Six point One on page fourteen and are retained in the characteristic-two question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated images are allowed in the group-indexed enumeration and are outside the distance premise. The radius is positive by the threshold clause.",
+      "clause": "distinct-ordered-pairs",
+      "conclusion": "The orbit has at least two distinct elements and every ordered pair of different elements has directed distance exactly the chosen radius.",
+      "definitions": "Orbit members are the subspace images of the preceding clause, and directed distance uses their order as written.",
+      "dependencies": "The use of group indices is equivalent to using members of the orbit since every member is the image of the starting subspace under some group element.",
+      "hypotheses": "The distance equality applies precisely when the two images are different. It covers both orders for each pair of different orbit members.",
+      "nonvacuity": "The separately quantified distinct pair ensures the universal equality has at least one applicable pair of elements.",
+      "quantifiers": "One pair of indices must give distinct orbit members. Every ordered pair of indices representing different subspaces satisfies the distance equality.",
+      "scope_and_credit": "Theorem Six point One uses exact directed radius on different members, and its projective-plane orbit has distinct members as the frozen question expressly requires.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes the radius itself. The zero subspace always has distance zero in the forward direction.",
+      "clause": "invariant-subspace-and-reverse-distance",
+      "conclusion": "For every qualifying subspace, the directed distance from each orbit member to that subspace equals the square of the selected radius.",
+      "definitions": "Setwise invariance is equality of the image subspace with the original subspace for each group element. Directed distances keep the two arguments ordered.",
+      "dependencies": "The clause uses the orbit images, the fixed radius and the directed-distance definition. The reversed argument order is essential because the distance is asymmetric.",
+      "hypotheses": "A subspace qualifies when it is invariant under the same linear action and its distance to every orbit member is at most the selected radius.",
+      "nonvacuity": "The zero subspace is fixed by all linear maps in the action and meets all forward bounds, so the reverse equality applies at least to it.",
+      "quantifiers": "Every subspace fixed by every group element is subject to the implication. The forward premise and the reverse equality each quantify over every orbit member.",
+      "scope_and_credit": "The exact reverse-distance pattern is the conclusion of Theorem Six point One. The characteristic-two proof at odd prime-power radii is the later Trureturing result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c4d6dbe3ebf78876e6d71faa8f963a0adab0dde273a996b538d954f7341cd3a0",
+  "repository": "lean4human/L4H-20261209-120207-28BB-PolishchukRyanCharacteristicTwoQuadraticBound",
+  "reviewer_operation": "site-review-v3_-KtBS_tm8MZKXRrDGeSmqnnQI4Hvovl7LPejIqfg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page-three summary of Polishchuk and Ryan places the characteristic-two gap immediately after the exact quadratic finite orbit obstruction and its asymptotic consequence. Page four gives the directed quotient dimension and page fourteen specifies the exact orbit conditions in other characteristics. The frozen manuscript expressly chooses unbounded radii in the exact witness formulation. The clauses cover each scalar and radius quantifier, the finite-dimensional space and finite linear action, distinct ordered pairs and both directions of the invariant-subspace condition. Zero is always feasible. The exact witness formulation implies asymptotic quadratic optimality. The finite sum of finite intersections gap and the exact optimal total-distance constant are separately posed questions.",
+  "source_digest": "591e101b558b68ee915821bd92f321613649bf6e5c7dd2b3b2eb3f6f876a8654",
+  "target_id": "proposition"
+}
