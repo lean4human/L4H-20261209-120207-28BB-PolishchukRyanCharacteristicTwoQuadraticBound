@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For subspaces $U,Z\\subseteq V$, the directed distance is $d(U,Z)=\\dim_k(U/(U\\cap Z))=\\dim_k U-\\dim_k(U\\cap Z)$.",
+      "id": "directed-distance",
+      "lean_fragment": "    (U Z : Submodule k V) : ℕ :=\n  Module.finrank k U - Module.finrank k (U ⊓ Z : Submodule k V)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every division ring $k$ of characteristic two, do there exist arbitrarily large positive integers",
+      "id": "characteristic-two",
+      "lean_fragment": "  ∀ (k : Type u) [DivisionRing k] [CharP k 2], ∀ R : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Arbitrarily large radii means that for every integer $R\\ge 0$ a witness can be chosen with $r>R$.",
+      "id": "unbounded-radii",
+      "lean_fragment": "∀ R : ℕ,\n    ∃ (r : ℕ) (V : Type u) (_ : AddCommGroup V) (_ : Module k V)\n      (_ : FiniteDimensional k V),\n      R < r ∧ PolishchukRyanCharacteristicTwo.HasQuadraticOrbit k V r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite group $G$ acts linearly on a finite-dimensional $k$-vector space $V$ and has an orbit $\\mathcal O=G\\cdot A$ of subspaces",
+      "id": "finite-linear-orbit",
+      "lean_fragment": "  ∃ (G : Type) (_ : Group G) (_ : Finite G)\n    (ρ : G →* (V ≃ₗ[k] V)) (A : Submodule k V),\n    let orbit := fun g : G => A.map (ρ g).toLinearMap",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The orbit contains at least two distinct subspaces. For every ordered pair of distinct members $B,C\\in\\mathcal O$, one has $d(B,C)=r$.",
+      "id": "distinct-ordered-pairs",
+      "lean_fragment": "    (∃ g h, orbit g ≠ orbit h) ∧\n    (∀ g h, orbit g ≠ orbit h → directedDistance (orbit g) (orbit h) = r) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $G$-invariant subspace $W\\subseteq V$ such that $d(W,B)\\le r$ for all $B\\in\\mathcal O$, one has $d(B,W)=r^2$ for all $B\\in\\mathcal O$.",
+      "id": "invariant-subspace-and-reverse-distance",
+      "lean_fragment": "    (∀ W : Submodule k V,\n      (∀ g : G, W.map (ρ g).toLinearMap = W) →\n      (∀ g : G, directedDistance W (orbit g) ≤ r) →\n      ∀ g : G, directedDistance (orbit g) W = r ^ 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f2f5a2f552c021a6c660bba36025fb88ac20aa24",
+  "reading": {
+    "en": {
+      "contribution": "The target asks for exact finite orbit witnesses at arbitrarily large radii over each characteristic two division ring. The later Trureturing theorem supplies witnesses at odd prime power radii, which include unbounded positive powers of three.",
+      "credit": "Alexander Polishchuk and Jack Ryan identify the open case in their summary. David Kazhdan and Alexander Polishchuk suggested a linear improvement in the earlier work recalled on page two. The paper credits Jack Ryan with the lower bounds and formalizations. The later Trureturing proof adapts the authors’ companion formalization and acknowledges work by Yuri Zarhin and B. Mortimer.",
+      "motivation": "Polishchuk and Ryan leave characteristic two open for the asymptotic quadratic estimate. If each member of a finite orbit can lose exactly the square of the radius toward every feasible invariant subspace, a uniform affine linear reverse bound cannot hold.",
+      "statement": "For every division ring $k$ of characteristic two, do there exist arbitrarily large positive integers $r$ for which a finite group $G$ acts linearly on a finite-dimensional $k$-vector space $V$ and has an orbit $\\mathcal O=G\\cdot A$ of subspaces with the following properties?\n\n1. The orbit contains at least two distinct subspaces. For every ordered pair of distinct members $B,C\\in\\mathcal O$, one has $d(B,C)=r$.\n2. For every $G$-invariant subspace $W\\subseteq V$ such that $d(W,B)\\le r$ for all $B\\in\\mathcal O$, one has $d(B,W)=r^2$ for all $B\\in\\mathcal O$.",
+      "title": "Polishchuk–Ryan’s quadratic one-sided subspace bound in characteristic two"
+    },
+    "zh": {
+      "contribution": "冻结命题要求在每个特征二除环上，对任意给定阈值构造超过它的半径及满足精确距离条件的有限轨道。后续 Trureturing 定理覆盖奇素数幂半径，其中三的正整数次幂构成无界子族。",
+      "credit": "Alexander Polishchuk 与 Jack Ryan 在论文综述中指出这个开放情形。第二页回顾了 David Kazhdan 与 Alexander Polishchuk 早先提出的线性改进设想。论文把第六节的下界和形式化工作归功于 Jack Ryan。后续 Trureturing 证明改编了论文作者的配套形式化，并致谢 Yuri Zarhin 与 B. Mortimer 的相关工作。",
+      "motivation": "Polishchuk 与 Ryan 将渐近二次单侧界的特征二情形列为开放问题。如果有限轨道的每个成员到任何可行不变子空间的反向距离都恰为半径平方，统一的仿射线性反向界便无法成立。",
+      "statement": "对每个特征为二的除环 $k$，是否存在任意大的正整数 $r$，使得某个有限群 $G$ 线性作用在有限维 $k$-向量空间 $V$ 上，并有一条满足以下条件的子空间轨道 $\\mathcal O=G\\cdot A$？\n\n1. 轨道至少包含两个不同的子空间。对轨道中任意两个不同成员组成的有序对 $B,C$，有 $d(B,C)=r$。\n2. 对任意 $G$-不变子空间 $W\\subseteq V$，若对所有 $B\\in\\mathcal O$ 都有 $d(W,B)\\le r$，则对所有 $B\\in\\mathcal O$ 都有 $d(B,W)=r^2$。",
+      "title": "Polishchuk–Ryan 的特征二子空间单侧距离二次下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120207-28BB-PolishchukRyanCharacteristicTwoQuadraticBound",
+  "review_scope": {
+    "boundary_cases": "At threshold zero the radius must be positive. Repeated group indices giving the same image subspace do not enter the distinct-pair distance requirement. The weak forward bound includes equality at the radius.",
+    "correspondence": {
+      "conclusion": "Every different ordered pair of orbit members has distance equal to the radius. An invariant subspace within the radius in the forward direction has reverse distance exactly the square of the radius from every member.",
+      "correspondence": "Group-indexed images in Lean enumerate the entire orbit. Distinctness is imposed on the image subspaces, and the two directed-distance expressions have the order and quantifier scope of the manuscript.",
+      "definitions": "The directed distance on page four is the dimension of the first subspace modulo the intersection. The frozen finite-dimensional Lean definition computes the corresponding difference of finranks.",
+      "hypotheses": "The target ranges over all characteristic-two division rings and all natural thresholds, with a finite linear group, a finite-dimensional space and a single nontrivial subspace orbit at the selected radius.",
+      "reviewer": "site-review-v3_-KtBS_tm8MZKXRrDGeSmqnnQI4Hvovl7LPejIqfg",
+      "scope": "The frozen question takes the exact witness pattern from Theorem Six point One at unbounded radii to address the named asymptotic open case. The selected radii may form a subsequence of the positive integers.",
+      "source_statement": "The first bullet of summary item three on page three of the fixed arXiv version explicitly leaves the characteristic-two case open beside the exact finite orbit obstruction of Theorem Six point One."
+    },
+    "dependencies": "The source comparison uses the paper’s quotient dimension definition and its exact orbit pattern in other characteristics. The frozen Lean target uses Mathlib. The later proof file cites the fixed Trureturing exact orbit declaration.",
+    "domains": "The scalar domain is an arbitrary division ring of characteristic two. The witnesses are finite-dimensional left modules, finite groups, linear equivalences and submodules. Radii and thresholds are natural numbers.",
+    "nonvacuity": "The orbit contains a distinct pair by hypothesis. The zero subspace is invariant and has forward distance zero to every member, so at least one invariant subspace satisfies the premise of the reverse condition.",
+    "preparer": "site-publication-f2f5a2f552c021a6c660bba36025fb88ac20aa24",
+    "reviewer": "site-review-v3_-KtBS_tm8MZKXRrDGeSmqnnQI4Hvovl7LPejIqfg",
+    "source_sha256": "591e101b558b68ee915821bd92f321613649bf6e5c7dd2b3b2eb3f6f876a8654",
+    "target_digest": "4f178c396469b7ce8494d2aa2ac7faa52339d395ed0c14e5b141da35bc0ec5f0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexander Polishchuk",
+      "Jack Ryan"
+    ],
+    "locator": "In arXiv:2612.00906v1, see the first bullet under item three of the main results summary in section one on page three. The parenthetical leaves characteristic two open in the asymptotic one-sided bound. Theorem 6.1 on page fourteen gives the orbit model in other characteristics, and section 2.1 on page four defines directed distance. Printed and PDF page numbers coincide.",
+    "path": "README.md",
+    "prior_credit": "David Kazhdan and Alexander Polishchuk suggested a possible linear improvement for the one-sided bound, as recalled in section one on page two. Alexander Polishchuk and Jack Ryan identify the characteristic-two gap on page three, and their Theorem 6.1 gives the exact quadratic obstruction in other characteristics. The author contribution statement on page four credits Jack Ryan with the lower bounds in section six and the paper’s Lean formalizations. The later Trureturing proof adapts the authors’ companion formalization to the action on projective points. Its exact orbit theorem applies over every division ring of characteristic two for every odd prime-power radius. Positive powers of three give arbitrarily large witness radii. The Lean file acknowledges Zarhin’s and Mortimer’s work on the permutation module.",
+    "revision": "f2f5a2f552c021a6c660bba36025fb88ac20aa24",
+    "sha256": "591e101b558b68ee915821bd92f321613649bf6e5c7dd2b3b2eb3f6f876a8654"
+  },
+  "source_digest": "591e101b558b68ee915821bd92f321613649bf6e5c7dd2b3b2eb3f6f876a8654",
+  "sources": {
+    "README.md": {
+      "sha256": "591e101b558b68ee915821bd92f321613649bf6e5c7dd2b3b2eb3f6f876a8654"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.CharP.Defs\nimport Mathlib.LinearAlgebra.Dimension.DivisionRing\nimport Mathlib.LinearAlgebra.FiniteDimensional.Defs\n\nuniverse u\n\n/-- Directed distance in a finite-dimensional subspace lattice. -/\nnoncomputable def PolishchukRyanCharacteristicTwo.directedDistance\n    {k V : Type u} [DivisionRing k] [AddCommGroup V] [Module k V]\n    (U Z : Submodule k V) : ℕ :=\n  Module.finrank k U - Module.finrank k (U ⊓ Z : Submodule k V)\n\n/-- A finite linear group orbit with the prescribed distances. -/\ndef PolishchukRyanCharacteristicTwo.HasQuadraticOrbit\n    (k V : Type u) [DivisionRing k] [AddCommGroup V] [Module k V] (r : ℕ) : Prop :=\n  ∃ (G : Type) (_ : Group G) (_ : Finite G)\n    (ρ : G →* (V ≃ₗ[k] V)) (A : Submodule k V),\n    let orbit := fun g : G => A.map (ρ g).toLinearMap\n    (∃ g h, orbit g ≠ orbit h) ∧\n    (∀ g h, orbit g ≠ orbit h → directedDistance (orbit g) (orbit h) = r) ∧\n    (∀ W : Submodule k V,\n      (∀ g : G, W.map (ρ g).toLinearMap = W) →\n      (∀ g : G, directedDistance W (orbit g) ≤ r) →\n      ∀ g : G, directedDistance (orbit g) W = r ^ 2)\n\n/-- Quadratic one-sided lower bound at arbitrarily large radii in characteristic two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (k : Type u) [DivisionRing k] [CharP k 2], ∀ R : ℕ,\n    ∃ (r : ℕ) (V : Type u) (_ : AddCommGroup V) (_ : Module k V)\n      (_ : FiniteDimensional k V),\n      R < r ∧ PolishchukRyanCharacteristicTwo.HasQuadraticOrbit k V r\n",
+    "state": "preparing",
+    "target_digest": "4f178c396469b7ce8494d2aa2ac7faa52339d395ed0c14e5b141da35bc0ec5f0"
+  },
+  "target_id": "proposition"
+}
