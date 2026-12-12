@@ -16,12 +16,12 @@
         "en": {
           "statement": "For every division ring $k$ of characteristic two, do there exist arbitrarily large positive integers $r$ for which a finite group $G$ acts linearly on a finite-dimensional $k$-vector space $V$ and has an orbit $\\mathcal O=G\\cdot A$ of subspaces with the following properties?\n\n1. The orbit contains at least two distinct subspaces. For every ordered pair of distinct members $B,C\\in\\mathcal O$, one has $d(B,C)=r$.\n2. For every $G$-invariant subspace $W\\subseteq V$ such that $d(W,B)\\le r$ for all $B\\in\\mathcal O$, one has $d(B,W)=r^2$ for all $B\\in\\mathcal O$.",
           "title": "Polishchuk–Ryan’s quadratic one-sided subspace bound in characteristic two",
-          "value": "The question asks whether a quadratic reverse distance is unavoidable in characteristic two when the forward distance from the invariant subspace is required to be at most the orbit radius."
+          "value": "An exact quadratic reverse distance at arbitrarily large radii rules out a uniform affine-linear reverse bound over every division ring of characteristic two, even for finite-group orbits. The forward distance from the invariant subspace to every orbit member is required to stay within the orbit radius."
         },
         "zh": {
           "statement": "对每个特征为二的除环 $k$，是否存在任意大的正整数 $r$，使得某个有限群 $G$ 线性作用在有限维 $k$-向量空间 $V$ 上，并有一条满足以下条件的子空间轨道 $\\mathcal O=G\\cdot A$？\n\n1. 轨道至少包含两个不同的子空间。对轨道中任意两个不同成员组成的有序对 $B,C$，有 $d(B,C)=r$。\n2. 对任意 $G$-不变子空间 $W\\subseteq V$，若对所有 $B\\in\\mathcal O$ 都有 $d(W,B)\\le r$，则对所有 $B\\in\\mathcal O$ 都有 $d(B,W)=r^2$。",
           "title": "Polishchuk–Ryan 的特征二子空间单侧距离二次下界",
-          "value": "这道题考察在特征二中，若要求从不变子空间到轨道成员的距离至多为轨道半径，反向距离是否必然会达到半径的平方。"
+          "value": "在任意大的半径上迫使反向距离恰为半径的平方，说明在每个特征二除环上，即使只考虑有限群轨道，也不存在统一的仿射线性反向距离上界。这里要求从不变子空间到每个轨道成员的正向距离至多为轨道半径。"
         }
       },
       "source": {
@@ -29,11 +29,11 @@
           "Alexander Polishchuk",
           "Jack Ryan"
         ],
-        "locator": "arXiv:2612.00906v1, §1, p. 3, Summary item (3), first bullet, characteristic-two clause. Compare §6.1, Theorem 6.1, p. 14, and §2.1, p. 4. Printed and PDF page numbers coincide.",
+        "locator": "In arXiv:2612.00906v1, see the first bullet under item three of the main results summary in section one on page three. The parenthetical leaves characteristic two open in the asymptotic one-sided bound. Theorem 6.1 on page fourteen gives the orbit model in other characteristics, and section 2.1 on page four defines directed distance. Printed and PDF page numbers coincide.",
         "path": "README.md",
-        "prior_credit": "Kazhdan and Polishchuk proposed a possible linear improvement for the one-sided bound, as recalled in §1, p. 2. Polishchuk and Ryan’s Theorem 6.1 establishes the exact quadratic obstruction for characteristic different from two. Their contribution statement on p. 4 credits the lower bounds in §6 and the accompanying Lean formalizations to Jack Ryan. In TrureTuring, PolishchukRyan.charTwo_one_sided_lower_bound uses the action on projective points to obtain the exact orbit in characteristic two for every odd prime power, over arbitrary division rings of that characteristic. The radii 3^n give the asymptotic conclusion. The upstream Lean file credits the original authors’ companion repository and acknowledges Zarhin’s and Mortimer’s work on the permutation module.",
-        "revision": "354192bfff3aeeaf616122769079d3e9be9d2751",
-        "sha256": "894bc74962df08a3c6533f1110f026361af705b9f3ec85f255f3ad5a68f04c58"
+        "prior_credit": "David Kazhdan and Alexander Polishchuk suggested a possible linear improvement for the one-sided bound, as recalled in section one on page two. Alexander Polishchuk and Jack Ryan identify the characteristic-two gap on page three, and their Theorem 6.1 gives the exact quadratic obstruction in other characteristics. The author contribution statement on page four credits Jack Ryan with the lower bounds in section six and the paper’s Lean formalizations. The later Trureturing proof adapts the authors’ companion formalization to the action on projective points. Its exact orbit theorem applies over every division ring of characteristic two for every odd prime-power radius. Positive powers of three give arbitrarily large witness radii. The Lean file acknowledges Zarhin’s and Mortimer’s work on the permutation module.",
+        "revision": "f2f5a2f552c021a6c660bba36025fb88ac20aa24",
+        "sha256": "591e101b558b68ee915821bd92f321613649bf6e5c7dd2b3b2eb3f6f876a8654"
       },
       "state": "preparing",
       "target_digest": "4f178c396469b7ce8494d2aa2ac7faa52339d395ed0c14e5b141da35bc0ec5f0"
